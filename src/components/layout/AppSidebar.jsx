@@ -1,5 +1,5 @@
 "use client";
-import { Home, Boxes, Rocket, Settings, Settings2, LogOut } from "lucide-react";
+import { Home, Boxes, Rocket, Settings, LogOut } from "lucide-react";
 
 import {
   Sidebar,
@@ -20,31 +20,14 @@ import { Button } from "@/components/ui/button";
 
 // Menu items.
 const items = [
-  {
-    title: "Home",
-    url: "/",
-    icon: Home,
-  },
-  {
-    title: "Products",
-    url: "/products",
-    icon: Boxes,
-  },
-  {
-    title: "Landing",
-    url: "/landing",
-    icon: Rocket,
-  },
+  { title: "Home", url: "/", icon: Home },
+  { title: "Products", url: "/products", icon: Boxes },
+  { title: "Landing", url: "/landing", icon: Rocket },
 ];
 
 export function AppSidebar() {
   const { isSignedIn, sessionClaims } = useAuth();
-
   const isAdmin = sessionClaims?.metadata?.role === "admin";
-
-  //console.log(sessionClaims);
-
-  //console.log(isAdmin);
 
   return (
     <Sidebar>
@@ -58,9 +41,11 @@ export function AppSidebar() {
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
-                    <Link href={item.url}
-                    className="flex items-center gap-2 px-3 py-3 rounded-md hover:bg-teal-100 transition-colors">
-                      <item.icon className="text-teal-600"/>
+                    <Link
+                      href={item.url}
+                      className="flex items-center gap-2 px-3 py-3 rounded-md hover:bg-teal-100 transition-colors"
+                    >
+                      <item.icon className="text-teal-600" />
                       <span>{item.title}</span>
                     </Link>
                   </SidebarMenuButton>
@@ -71,7 +56,10 @@ export function AppSidebar() {
               {isAdmin && (
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild>
-                    <Link href="/admin/products">
+                    <Link
+                      href="/admin/products"
+                      className="flex items-center gap-2 px-3 py-3 rounded-md hover:bg-teal-100 transition-colors"
+                    >
                       <Settings />
                       <span>Admin</span>
                     </Link>
@@ -85,7 +73,7 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <ShoppingCart />
             <SignOutButton>
-              <Button className="bg-teal-700 text-white rounded-md shadow-md ml-12">
+              <Button className="bg-teal-700 text-white rounded-md shadow-md ml-12 flex items-center gap-2">
                 Salir <LogOut />
               </Button>
             </SignOutButton>

@@ -1,5 +1,4 @@
 "use client";
-import { useState, useEffect } from "react";
 import axios from "axios";
 import {
   Table,
@@ -16,37 +15,33 @@ import { toast } from "sonner";
 
 const ProductsTable = ({ products, onDeleteProduct, onEditProduct }) => {
   const handleDelete = async (productId) => {
-    if (!confirm("Estas seguro que deseas eliminar el producto")) return;
+    if (!confirm("¿Estás seguro que deseas eliminar el producto?")) return;
 
     try {
       await axios.delete(`/api/products/${productId}`);
       toast.success("Producto eliminado satisfactoriamente");
-      onDeleteProduct(productId); //notificamos al padre
-    } catch (error) {
+      onDeleteProduct(productId); // Notificamos al componente padre
+    } catch {
       toast.error("No se pudo eliminar el producto");
-      //console.log("error",error)
     }
   };
 
   return (
     <Table>
-      {/* opcional */}
-      {/* <TableCaption>A list of your recent invoices.</TableCaption> */}
+      {/* <TableCaption>Listado de productos</TableCaption> */}
       <TableHeader>
         <TableRow>
           <TableHead className="w-[100px] text-black">Id</TableHead>
           <TableHead className="text-black">Nombre</TableHead>
-          <TableHead className="text-black">Descripcion</TableHead>
+          <TableHead className="text-black">Descripción</TableHead>
           <TableHead className="text-black">Precio</TableHead>
           <TableHead className="text-black">Acciones</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {products.map((product) => (
-          <TableRow product={product} key={product._id}>
-            <TableCell className="font-sm font-slate-300">
-              {product._id}
-            </TableCell>
+          <TableRow key={product._id}>
+            <TableCell className="font-sm font-slate-300">{product._id}</TableCell>
             <TableCell>{product.title}</TableCell>
             <TableCell>{product.description}</TableCell>
             <TableCell>{product.price}</TableCell>

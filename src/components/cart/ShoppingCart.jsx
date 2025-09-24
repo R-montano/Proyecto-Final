@@ -21,8 +21,6 @@ const ShoppingCart = () => {
     getTotalPrice,
   } = useCartStore();
 
-  console.log("Items en carrito:", items);
-
   const totalItems = getTotalItems();
   const totalPrice = getTotalPrice();
 
@@ -120,3 +118,4 @@ const ShoppingCart = () => {
 };
 
 export default ShoppingCart;
+

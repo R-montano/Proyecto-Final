@@ -4,30 +4,35 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { useCartStore } from "@/store/cart-store"; // Aqui estoy utilizando la ruta de importacion
+import { useCartStore } from "@/store/cart-store";
+
 const ProductDetailPage = ({ params }) => {
   const { productId } = params;
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const { addProduct } = useCartStore(); // ✅ usamos la función de Zustand
+  const { addProduct } = useCartStore();
 
   useEffect(() => {
     const fetchProduct = async () => {
-      const response = await axios.get(`/api/products/${productId}`);
-      //console.log(response);
-      setProduct(response.data.data);
-      setError(null);
-      setLoading(false);
+      try {
+        const response = await axios.get(`/api/products/${productId}`);
+        setProduct(response.data.data);
+        setError(null);
+      } catch (err) {
+        setError("Error al cargar el producto.");
+      } finally {
+        setLoading(false);
+      }
     };
+
     fetchProduct();
   }, [productId]);
 
   const handleAddToCart = () => {
     if (product) {
-      /* console.log("🛒 Carrito actual:", cartItems); */
-      addProduct(product); // ✅ añade el producto al carrito
+      addProduct(product);
     }
   };
 
@@ -86,3 +91,4 @@ const ProductDetailPage = ({ params }) => {
 };
 
 export default ProductDetailPage;
+

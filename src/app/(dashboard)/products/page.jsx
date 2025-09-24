@@ -9,15 +9,11 @@ const ProductsPage = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       const response = await axios.get("/api/products");
-      //console.log(response);
-      setProducts(response.data.data); // ✅ Aquí sí accedes al array
+      setProducts(response.data.data);
     };
     fetchProducts();
   }, []);
 
-  console.log(products);
-
-  /* aqui se encuentra Product Gallery 🛍 */
   return (
     <div>
       <h2 className="relative pl-2.5 pt-1.5 text-2xl font-bold tracking-wide text-zinc-700 drop-shadow-md">
@@ -31,4 +27,6 @@ const ProductsPage = () => {
     </div>
   );
 };
+
 export default ProductsPage;
+
